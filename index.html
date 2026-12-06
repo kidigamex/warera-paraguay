@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía War Era — Comunidad Paraguay</title>
+    <style>
+        :root {
+            --bg-dark: #0f1215;
+            --bg-card: #181d23;
+            --bg-card-hover: #1f262e;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --py-red: #d52b1e;
+            --py-blue: #0038a8;
+            --accent-gold: #e3b341;
+            --accent-green: #2ea043;
+            --border-color: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header con bandera sutil y estética War Era */
+        header {
+            background: linear-gradient(180deg, #161b22 0%, var(--bg-dark) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 2.5rem 1rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .flag-bar {
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--py-red) 33.3%, #ffffff 33.3%, #ffffff 66.6%, var(--py-blue) 66.6%);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(213, 43, 30, 0.15);
+            color: #ff6b6b;
+            border: 1px solid rgba(213, 43, 30, 0.4);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* Botones de Comunidad */
+        .community-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
+        }
+
+        .btn-discord {
+            background-color: #5865F2;
+            color: #ffffff;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: #0b141a;
+        }
+
+        /* Navegación por pestañas */
+        nav {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            padding: 0 0.5rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            color: var(--text-main);
+            border-bottom-color: var(--py-red);
+        }
+
+        /* Contenedor Principal */
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem 3rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            color: #ffffff;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            margin: 1.25rem 0 0.5rem;
+            color: var(--accent-gold);
+        }
+
+        /* Tarjetas y Grillas */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card p, .card li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        ul, ol {
+            padding-left: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.45rem;
+        }
+
+        strong {
+            color: var(--text-main);
+        }
+
+        /* Cadena de Producción */
+        .chain {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1.25rem 0;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        .chain-step {
+            flex: 1;
+            min-width: 110px;
+            background-color: #12161b;
+            padding: 0.75rem 0.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-weight: 700;
+        }
+
+        .chain-step span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-top: 0.2rem;
+        }
+
+        .chain-arrow {
+            color: var(--accent-gold);
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        /* Alertas / Tips */
+        .callout {
+            background-color: rgba(46, 160, 67, 0.1);
+            border-left: 4px solid var(--accent-green);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.25rem 0;
+        }
+
+        .callout-warn {
+            background-color: rgba(213, 43, 30, 0.1);
+            border-left-color: var(--py-red);
+        }
+
+        .callout-title {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: var(--text-main);
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.25rem 0;
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.92rem;
+        }
+
+        th {
+            background-color: #13171c;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        td {
+            color: var(--text-muted);
+        }
+
+        /* FAQ Acordeón */
+        details {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            padding: 0.85rem 1rem;
+        }
+
+        summary {
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-main);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::after {
+            content: "+";
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        details p {
+            margin-top: 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 0.75rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.75rem; }
+            .chain-arrow { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="flag-bar"></div>
+        <div class="badge">🇵🇾 Comunidad War Era Paraguay</div>
+        <h1>Guía Rápida para Novatos</h1>
+        <p>Todo lo que necesitás saber del Nivel 1 al 20 para construir una cuenta sólida sin desperdiciar recursos.</p>
+        <div class="community-links">
+            <a href="https://discord.gg/kQGj6D6u5" target="_blank" rel="noopener" class="btn btn-discord">
+                💬 Unirse al Discord PY
+            </a>
+            <a href="https://chat.whatsapp.com/BhEtzrLVvXlFdUivPEqC3y?s=sw&p=i&iam=2" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                📱 Grupo de WhatsApp PY
+            </a>
+        </div>
+    </header>
+
+    <nav>
+        <button class="tab-btn active" onclick="openTab(event, 'inicio')">1. Lo Esencial (Lvl 1-20)</button>
+        <button class="tab-btn" onclick="openTab(event, 'economia')">2. Economía y Empresas</button>
+        <button class="tab-btn" onclick="openTab(event, 'militar')">3. Ejército y Política</button>
+        <button class="tab-btn" onclick="openTab(event, 'faq')">4. Preguntas Frecuentes</button>
+    </nav>
+
+    <main>
+        <!-- PESTAÑA 1: LO ESENCIAL -->
+        <section id="inicio" class="tab-content active">
+            <h2>Tu único objetivo antes del Nivel 20</h2>
+            <p>Al empezar en War Era es normal abrumarse con tantas opciones. La regla de oro es simple: <strong>no intentes ser fuerte hoy; construí una base económica que te permita ser fuerte mañana.</strong></p>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">✅ 1. Misiones diarias</div>
+                    <p>Son tu motor principal de experiencia. Completá las misiones iniciales y diarias todos los días para subir rápido de nivel y desbloquear puntos de habilidad.</p>
+                </div>
+                <div class="card">
+                    <div class="card-title">⚡ 2. Puntos 100% a Economía</div>
+                    <p>Invertí todos tus puntos en habilidades económicas hasta el nivel 20. No los repartas en combate todavía o vas a quedar a medias en todo.</p>
+                </div>
+                <div class="card">
+                    <div class="card-title">🚫 3. Cero gastos inútiles</div>
+                    <p>No compres comida, armas ni armaduras salvo que una misión específica te lo exija. Vendé lo que te sobre para financiar tus fábricas.</p>
+                </div>
+                <div class="card">
+                    <div class="card-title">🤝 4. Preguntá antes de gastar</div>
+                    <p>Entrá al Discord y WhatsApp de Paraguay. Consultá qué Unidad Militar (UM) de reclutas está activa y pedí consejo antes de hacer inversiones grandes.</p>
+                </div>
+            </div>
+
+            <h3>Orden exacto para subir tus Habilidades</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Prioridad</th>
+                        <th>Habilidad</th>
+                        <th>Por qué subirla</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1°</strong></td>
+                        <td>⚡ <strong>Energía</strong></td>
+                        <td>Es la única forma de aumentar tu tope y regeneración pasiva (no se recarga comiendo ni subiendo de nivel). Sirve para trabajar, contratar y entrenar.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2°</strong></td>
+                        <td>⛏️ <strong>Producción</strong></td>
+                        <td>Acelera los recursos que sacás con tu propio trabajo (barra de Emprendimiento) para levantar tus primeras fábricas más rápido.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3°</strong></td>
+                        <td>📊 <strong>Gestión</strong></td>
+                        <td>Clave a mediano plazo: mejora el rendimiento de tus empleados y te da mejores probabilidades al entrenarlos.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Puntual</strong></td>
+                        <td>🏭 <strong>Límite de empresas</strong></td>
+                        <td>Subilo <strong>únicamente</strong> cuando ya tengas el dinero y los materiales listos para fundar la siguiente fábrica. Un hueco vacío no produce nada.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- PESTAÑA 2: ECONOMÍA Y EMPRESAS -->
+        <section id="economia" class="tab-content">
+            <h2>Cadena de Empresas Básicas</h2>
+            <p>Para evitar cuellos de botella y no depender del mercado, montá tus primeras cuatro empresas en este orden estricto:</p>
+
+            <div class="chain">
+                <div class="chain-step">1. Caliza<span>Materia prima base</span></div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-step">2. Hormigón<span>Usa Caliza</span></div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-step">3. Hierro<span>Materia prima base</span></div>
+                <div class="chain-arrow">→</div>
+                <div class="chain-step">4. Acero<span>Usa Hierro</span></div>
+            </div>
+
+            <h3>Meta de mejora por cada fábrica</h3>
+            <ul>
+                <li><strong>Etapa 1 (Objetivo inicial):</strong> Subí el <strong>Motor automatizado a nivel 5</strong> y la <strong>Sala de descanso a nivel 2</strong> (se mejora con acero y habilita 2 empleados). Ajustá el almacén solo si te conectás poco y se llena.</li>
+                <li><strong>Etapa 2 (Crecimiento):</strong> Cuando ya tengas las 4 empresas funcionando al 5, subí motores a nivel 6 y salas de descanso a nivel 3 para meter un tercer empleado.</li>
+                <li><strong>Etapa 3 (Límite):</strong> El motor nivel 7 es muy costoso; dejalo para cuando ya tengas todas tus empresas construidas (idealmente 6 empresas si pensás dedicarte a la guerra).</li>
+            </ul>
+
+            <h3>Cómo contratar buenos empleados</h3>
+            <div class="callout callout-warn">
+                <div class="callout-title">⏳ Dato clave: 1 día real = 1 año de vida en el juego</div>
+                Los empleados envejecen cada día real hasta jubilarse y desaparecer de tu plantilla. No gastes energía entrenando gente mayor de 38-40 años ni elijas rasgos que tarden 30 días en activarse en empleados veteranos.
+            </div>
+            <ul>
+                <li><strong>Jóvenes (18 a 30 años):</strong> Tienen mucha vida útil por delante para amortizar su contratación y entrenamientos.</li>
+                <li><strong>Rasgo acorde al rubro:</strong> Buscá <em>Obrero</em> para Caliza y Hierro; <em>Artesano</em> para Hormigón y Acero. Evitá empleados con rasgos rojos negativos.</li>
+                <li><strong>Sueldo esperado bajo y buen potencial:</strong> Cuanto menos pidan respecto al mercado y mayor potencial (límite de entrenamientos) tengan, mayor será tu ganancia neta diaria.</li>
+            </ul>
+
+            <h3>Tips extra de gestión</h3>
+            <ul>
+                <li><strong>Trabajá en dos frentes:</strong> Podés usar tu <em>Energía</em> trabajando como empleado en la empresa de otro jugador (desde Mercado → Trabajos) mientras usás tu barra de <em>Emprendimiento</em> para producir en tus propias fábricas.</li>
+                <li><strong>No contrates Gerente (Administrador) al principio:</strong> Cobran por hora según sus puntos de gestión. Con solo 1 o 2 empleados vas a perder dinero; recién rinden cuando tenés 3 o más empleados de alta producción.</li>
+                <li><strong>Limpiá tu inventario:</strong> Vendé en el mercado los barriles de petróleo, carne, munición y chatarra de crafteo que te regalen al inicio para juntar capital rápido.</li>
+            </ul>
+        </section>
+
+        <!-- PESTAÑA 3: EJÉRCITO Y POLÍTICA -->
+        <section id="militar" class="tab-content">
+            <h2>Ejército: Qué hacer antes y después del Nivel 20</h2>
+            <p>El combate es uno de los pilares de War Era, pero entrar sin economía es la forma más rápida de arruinarte.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">🛡️ Antes del Nivel 20</div>
+                    <p>Ignorá las guerras. Tu daño es bajo y el equipamiento es carísimo. Usá equipo gris/común solo si lo pide una misión; cualquier pieza rara o superior que te toque y no necesites, vendela o reciclala.</p>
+                </div>
+                <div class="card">
+                    <div class="card-title">⚔️ A partir del Nivel 20</div>
+                    <p>Llegó el momento de elegir camino: seguís profundizando como magnate económico o reiniciás/orientás tu build hacia el daño militar. No mezcles ambas cosas a medias.</p>
+                </div>
+            </div>
+
+            <h3>Reglas básicas cuando vayas a la guerra</h3>
+            <ul>
+                <li><strong>No pegues por pegar:</strong> Antes de gastar energía y equipamiento, revisá las órdenes nacionales de Paraguay y las de tu Unidad Militar (UM).</li>
+                <li><strong>Pedí builds probadas:</strong> En el Discord de la comunidad hay jugadores veteranos y calculadoras para armar tu equipamiento sin malgastar dinero.</li>
+                <li><strong>Unidad Militar (UM):</strong> Apenas entres al juego, preguntá en el grupo de WhatsApp o Discord cuál es la UM escuela/cantera de Paraguay para novatos y unite para recibir guía directa.</li>
+            </ul>
+
+            <h2>Política y Organización Nacional</h2>
+            <p>No necesitás meterte en política desde el día uno, pero cuando entiendas las mecánicas, Paraguay siempre necesita jugadores activos y responsables para colaborar en:</p>
+            <ul>
+                <li>Gestión interna y coordinación de recursos estratégicos.</li>
+                <li>Proyectos de construcción nacional y defensa de regiones.</li>
+                <li>Diplomacia y alianzas internacionales con otros países.</li>
+            </ul>
+        </section>
+
+        <!-- PESTAÑA 4: FAQ -->
+        <section id="faq" class="tab-content">
+            <h2>Preguntas Frecuentes (FAQ)</h2>
+
+            <details open>
+                <summary>¿Cómo recupero Energía sin esperar?</summary>
+                <p>No se puede. En War Era la comida solo recupera Vida (salud), las píldoras dan bufos de ataque y subir de nivel no rellena la barra. La única forma de tener más energía es esperar su regeneración pasiva y subir la habilidad de <strong>Energía</strong> para aumentar tu tope y velocidad de recarga.</p>
+            </details>
+
+            <details>
+                <summary>¿Debo comprar comida para llenar la barra de hambre?</summary>
+                <p>No mientras estés enfocado en economía. Es un gasto sin retorno si no estás peleando en batallas. Guardá un par de panes baratos solo por si una misión diaria te pide comer.</p>
+            </details>
+
+            <details>
+                <summary>¿Para qué sirve la Caliza si vale tan poco y no mejora edificios?</summary>
+                <p>Es la materia prima que consume automáticamente tu fábrica de Hormigón. Tener tu propia empresa de Caliza evita que tu producción de Hormigón se frene o tengas que comprar insumos en el mercado.</p>
+            </details>
+
+            <details>
+                <summary>¿Si tengo mis propias empresas puedo trabajar para otro jugador?</summary>
+                <p>Sí. Trabajar para otro jugador consume tu barra azul de <strong>Energía</strong> (te paga sueldo en efectivo), mientras que trabajar en tus propias fábricas consume tu barra de <strong>Emprendimiento</strong> (acelera tu producción). Son independientes.</p>
+            </details>
+
+            <details>
+                <summary>¿Cuándo subo el límite de empresas?</summary>
+                <p>Solo cuando ya tengas ahorrado el dinero y los materiales necesarios para construir y poner a producir la nueva empresa en ese mismo momento.</p>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        Guía adaptada para la comunidad de <strong>War Era Paraguay 🇵🇾</strong> • Actualizable en GitHub Pages
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            const contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active");
+            }
+
+            const buttons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
